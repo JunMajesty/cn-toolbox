@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>实用小工具箱 · 换算 · 日期 · 数字 · 警句</title>
+  <meta name="description" content="常用小工具合集：单位换算、日期与工作日计算、汉字数字互转、廉政与古训警句随机推送。">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f9;color:#222b36}
+    header{background:linear-gradient(160deg,#1e3c2f,#2f6b4f);color:#fff;padding:52px 22px 44px;text-align:center}
+    header h1{margin:0 0 10px;font-size:36px;letter-spacing:5px}
+    header p{margin:0 auto;max-width:640px;line-height:1.9;color:#cfe6d9;font-size:15px}
+    .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:22px 22px 0;max-width:940px;margin:0 auto}
+    .tab{padding:10px 20px;background:#fff;border:1px solid #dde3ea;border-radius:8px 8px 0 0;cursor:pointer;font-size:14px;color:#5a6675;border-bottom:none}
+    .tab.on{background:#2f6b4f;color:#fff;border-color:#2f6b4f}
+    .wrap{max-width:940px;margin:0 auto 70px;padding:0 22px}
+    .panel{background:#fff;border:1px solid #dde3ea;border-radius:0 10px 10px 10px;padding:26px;box-shadow:0 8px 22px rgba(30,60,45,.07)}
+    .panel h2{margin:0 0 6px;font-size:20px;color:#1e3c2f}
+    .panel .desc{font-size:13px;color:#8b95a1;margin:0 0 20px;line-height:1.8}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+    .row input,.row select{padding:11px 13px;border:1px solid #d3dae2;border-radius:8px;font-size:15px}
+    .row input{flex:1;min-width:120px}
+    .row input:focus,.row select:focus{outline:none;border-color:#2f6b4f}
+    .row button{padding:11px 22px;background:#2f6b4f;color:#fff;border:0;border-radius:8px;font-size:15px;cursor:pointer}
+    .row button:hover{background:#1e3c2f}
+    .out{margin-top:16px;background:#f2f7f4;border:1px solid #cfe0d6;border-radius:8px;padding:16px;font-size:16px;line-height:1.9;min-height:56px}
+    .out b{color:#1e3c2f;font-size:19px}
+    .out small{color:#6b7784;display:block;margin-top:6px;font-size:12.5px}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+    .quote{background:#f7faf8;border-left:4px solid #2f6b4f;padding:14px 16px;border-radius:0 8px 8px 0;margin-bottom:12px}
+    .quote p{margin:0;font-size:16px;line-height:1.85;color:#22322a}
+    .quote span{font-size:12.5px;color:#7d8a83;display:block;margin-top:6px}
+    .tabs2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+    .tabs2 button{padding:8px 16px;background:#f2f5f8;border:1px solid #dde3ea;border-radius:7px;font-size:13.5px;cursor:pointer;color:#4a5563}
+    .tabs2 button.on{background:#2f6b4f;color:#fff;border-color:#2f6b4f}
+    footer{max-width:940px;margin:0 auto;padding:0 22px 50px;font-size:12.5px;color:#8b95a1;line-height:1.9}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>实用小工具箱</h1>
+    <p>四个常用小工具放在一页：单位换算、工作日与年龄计算、汉字数字互转、古训警句推送。全部离线可用，不收集任何数据。</p>
+  </header>
+
+  <div class="tabs">
+    <div class="tab on" data-p="p1">单位换算</div>
+    <div class="tab" data-p="p2">日期计算</div>
+    <div class="tab" data-p="p3">汉字数字</div>
+    <div class="tab" data-p="p4">古训警句</div>
+  </div>
+
+  <div class="wrap">
+    <!-- 1. 单位换算 -->
+    <div class="panel" id="p1">
+      <h2>单位换算</h2>
+      <p class="desc">长度、面积、体积、质量、速度、温度与存储容量共七类。输入数值后自动换算为全部单位。</p>
+      <div class="row">
+        <select id="cat">
+          <option value="len">长度</option>
+          <option value="area">面积</option>
+          <option value="vol">体积</option>
+          <option value="mass">质量</option>
+          <option value="speed">速度</option>
+          <option value="temp">温度</option>
+          <option value="data">存储容量</option>
+        </select>
+        <input type="number" id="val" value="1" step="any" oninput="conv()">
+        <button onclick="conv()">换算</button>
+      </div>
+      <div class="out" id="out1"></div>
+    </div>
+
+    <!-- 2. 日期计算 -->
+    <div class="panel hidden" id="p2">
+      <h2>日期计算</h2>
+      <p class="desc">计算两个日期之间的天数、工作日间隔，以及某个日期对应的星期与第几周。</p>
+      <div class="row">
+        <input type="date" id="d1" oninput="dateCalc()">
+        <span style="color:#8b95a1">至</span>
+        <input type="date" id="d2" oninput="dateCalc()">
+      </div>
+      <div class="out" id="out2"></div>
+    </div>
+
+    <!-- 3. 汉字数字 -->
+    <div class="panel hidden" id="p3">
+      <h2>汉字数字互转</h2>
+      <p class="desc">阿拉伯数字转中文大写（含元角分），中文数字转阿拉伯数字。支持负数与小数。</p>
+      <div class="tabs2">
+        <button class="on" onclick="mode(0)">数字 → 大写</button>
+        <button onclick="mode(1)">大写 → 数字</button>
+      </div>
+      <div class="row">
+        <input type="text" id="num" placeholder="例如 1234.56" oninput="numCalc()">
+        <button onclick="numCalc()">转换</button>
+      </div>
+      <div class="out" id="out3"></div>
+    </div>
+
+    <!-- 4. 古训警句 -->
+    <div class="panel hidden" id="p4">
+      <h2>古训警句</h2>
+      <p class="desc">收录历代关于勤俭、廉洁、修身、吏治的名句。点击下一句随机切换。</p>
+      <div class="row"><button onclick="nextQuote()">下一句</button></div>
+      <div id="quotes"></div>
+    </div>
+  </div>
+
+  <footer>
+    换算基准采用国际单位制与常用市制换算关系（1 市斤 = 500 克，1 亩 = 666.67 平方米）。温度为摄氏、华氏、开尔文三标度。
+  </footer>
+
+  <script>
+    const QUOTES = [["勿以善小而不为，勿以恶小而为之。", "刘备", "《三国志·蜀书》"], ["俭，德之共也；侈，恶之大也。", "司马光", "《训俭示康》"], ["历览前贤国与家，成由勤俭破由奢。", "李商隐", "《咏史》"], ["静以修身，俭以养德。", "诸葛亮", "《诫子书》"], ["夫君子之行，静以修身，俭以养德。", "诸葛亮", "《诫子书》"], ["天下兴亡，匹夫有责。", "顾炎武", "《日知录》"], ["一丝一粒，我之名节；一厘一毫，民之脂膏。", "张伯行", "《却赠》"], ["居安思危，思则有备，有备无患。", "左传", "《左传·襄公十一年》"], ["纸上得来终觉浅，绝知此事要躬行。", "陆游", "《冬夜读书示子聿》"], ["问渠那得清如许？为有源头活水来。", "朱熹", "《观书有感》"], ["长风破浪会有时，直挂云帆济沧海。", "李白", "《行路难》"], ["会当凌绝顶，一览众山小。", "杜甫", "《望岳》"], ["千磨万击还坚劲，任尔东西南北风。", "郑板桥", "《竹石》"], ["不经一番寒彻骨，怎得梅花扑鼻香。", "黄檗禅师", "《上堂开示颂》"], ["业精于勤，荒于嬉；行成于思，毁于随。", "韩愈", "《进学解》"], ["玩物丧志。", "尚书", "《尚书·旅獒》"], ["防民之口，甚于防川。", "郑国", "《国语·周语》"], ["知人则哲，能官人；安民则惠，黎民怀之。", "尚书", "《尚书·皋陶谟》"], ["政者，正也。子帅以正，孰敢不正？", "孔子", "《论语·颜渊》"], ["其身正，不令而行；其身不正，虽令不从。", "孔子", "《论语·子路》"], ["水至清则无鱼，人至察则无徒。", "戴德", "《礼记·中庸》"], ["明镜所以照形，古事所以知今。", "班固", "《汉书·赵充国传》"], ["前事之不忘，后事之师也。", "荀子", "《荀子·大略》"], ["生于忧患，死于安乐。", "孟子", "《孟子·告子下》"], ["不以规矩，不能成方圆。", "孟子", "《孟子·离娄上》"], ["富贵不能淫，贫贱不能移，威武不能屈。", "孟子", "《孟子·滕文公下》"], ["穷则独善其身，达则兼济天下。", "孟子", "《孟子·尽心上》"], ["老吾老，以及人之老；幼吾幼，以及人之幼。", "孟子", "《孟子·梁惠王上》"], ["天行健，君子以自强不息。", "周易", "《周易·乾卦》"], ["地势坤，君子以厚德载物。", "周易", "《周易·坤卦》"], ["满招损，谦受益。", "尚书", "《尚书·大禹谟》"], ["木秀于林，风必摧之；行高于众，人必非之。", "张载", "《西铭》"]];
+
+    // ---------- tabs ----------
+    document.querySelectorAll('.tab').forEach(function(t) {
+      t.addEventListener('click', function() {
+        document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+        document.querySelectorAll('.panel').forEach(x => x.classList.add('hidden'));
+        t.classList.add('on');
+        document.getElementById(t.dataset.p).classList.remove('hidden');
+      });
+    });
+
+    // ---------- 1. 单位换算 ----------
+    const UNITS = {
+      len:  {label:'长度', base:1, list:[['米','m',1],['千米','km',1000],['厘米','cm',0.01],['毫米','mm',0.001],['里','里',500],['丈','丈',10/3],['尺','尺',1/3],['英寸','in',0.0254],['英尺','ft',0.3048],['英里','mi',1609.344]]},
+      area: {label:'面积', base:1, list:[['平方米','m²',1],['平方千米','km²',1e6],['公顷','ha',1e4],['亩','亩',2000/3],['顷','顷',20000/3],['平方英尺','ft²',0.092903],['英亩','acre',4046.8564224],['平方英里','mi²',2589988.11]]},
+      vol:  {label:'体积', base:1, list:[['立方米','m³',1],['升','L',0.001],['毫升','mL',1e-6],['立方厘米','cm³',1e-6],['加仑（美）','gal',0.003785411784],['加仑（英）','gal',0.00454609],['石（美）','bu',0.035239072]]},
+      mass: {label:'质量', base:1, list:[['千克','kg',1],['克','g',0.001],['毫克','mg',1e-6],['吨','t',1000],['市斤','斤',0.5],['两','两',0.05],['磅','lb',0.45359237],['盎司','oz',0.028349523125]]},
+      speed: {label:'速度', base:1, list:[['米/秒','m/s',1],['千米/小时','km/h',1/3.6],['英里/小时','mph',0.44704],['节','kn',0.514444444444],['马赫（海平面）','Ma',340.29]]},
+      temp:  {label:'温度', base:1, list:null},
+      data: {label:'存储容量', base:1, list:[['字节','B',1],['千字节','KB',1024],['兆字节','MB',1048576],['吉字节','GB',1073741824],['太字节','TB',1099511627776],['拍字节','PB',1125899906842624]]}
+    };
+    function fmt(n, unit) {
+      if (!isFinite(n)) return '—';
+      const a = Math.abs(n);
+      if (a !== 0 && (a < 1e-4 || a >= 1e12)) return n.toExponential(6).replace(/e([+-])(\d+)/, ' × 10<sup>$1$2</sup>');
+      const r = Math.abs(a - Math.round(a)) < 1e-9 ? Math.round(a) : parseFloat(n.toPrecision(10));
+      return String(r);
+    }
+    function conv() {
+      const cat = document.getElementById('cat').value;
+      const v = parseFloat(document.getElementById('val').value);
+      const out = document.getElementById('out1');
+      const u = UNITS[cat];
+      if (cat === 'temp') {
+        if (!isFinite(v)) { out.innerHTML = '请输入数值'; return; }
+        out.innerHTML = '<b>' + fmt(v,'℃') + ' ℃</b><small>' +
+          '华氏：' + fmt(v*9/5+32,'℉') + ' ℉　|　开尔文：' + fmt(v+273.15,'K') + ' K</small>';
+        return;
+      }
+      if (!isFinite(v)) { out.innerHTML = '请输入数值'; return; }
+      const rows = u.list.map(x =>
+        '<div><b>' + fmt(v*x[2], x[0]) + '</b> ' + x[1] + '</div>').join('');
+      out.innerHTML = '<b>' + fmt(v, u.label) + '</b><small style="margin-bottom:8px">转换为</small>' + rows;
+    }
+    document.getElementById('cat').addEventListener('change', conv);
+    conv();
+
+    // ---------- 2. 日期计算 ----------
+    function fmtD(d) { return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+    function dateCalc() {
+      const a = document.getElementById('d1').value, b = document.getElementById('d2').value;
+      const out = document.getElementById('out2');
+      if (!a || !b) { out.innerHTML = '请选择两个日期'; return; }
+      const d1 = new Date(a+'T00:00:00'), d2 = new Date(b+'T00:00:00');
+      const days = Math.round((d2-d1)/86400000);
+      const wd = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+      let work = 0;
+      const sign = days >= 0 ? 1 : -1;
+      const n = Math.abs(days);
+      for (let i=0;i<n;i++) {
+        const t = new Date(d1.getTime() + sign*i*86400000);
+        const w = t.getDay();
+        if (w!==0 && w!==6) work++;
+      }
+      const wk = (function(){
+        const t = new Date(d2.getFullYear(),0,1);
+        const days2 = Math.floor((d2-t)/86400000);
+        return Math.ceil((days2+1)/7);
+      })();
+      out.innerHTML =
+        '<b>' + Math.abs(days) + '</b> 天<span>（' + (days>=0?'相隔':'相隔（反向）') + '）</span>' +
+        '<small>其中工作日 ' + work + ' 天（不含周六周日）</small>' +
+        '<small>' + d2.toISOString().slice(0,10) + ' 是' + wd[d2.getDay()] + '，为该年第 ' + wk + ' 周</small>' +
+        '<small>如按每周 5 个工作日折算，约 ' + (work/5).toFixed(1) + ' 周，即 ' + Math.round(work/25*10)/10 + ' 个月</small>';
+    }
+    const today = new Date();
+    document.getElementById('d1').value = fmtD(today);
+    document.getElementById('d2').value = fmtD(new Date(today.getTime()+30*86400000));
+    dateCalc();
+
+    // ---------- 3. 汉字数字 ----------
+    const DIG = '零壹贰叁肆伍陆柒捌玖';
+    const UNIT = ['', '拾', '佰', '仟'];
+    const BIG = ['', '万', '亿', '万亿'];
+    let numMode = 0;
+    function mode(m) {
+      numMode = m;
+      document.querySelectorAll('.tabs2 button').forEach((b,i)=>b.classList.toggle('on', i===m));
+      document.getElementById('num').value = '';
+      numCalc();
+    }
+    // 四位组（0—9999）转中文大写，组内使用仟佰拾个
+    function group4(s) {
+      if (s === 0) return '';
+      const str = String(s).padStart(4, '0');
+      const U = ['仟', '佰', '拾', ''];
+      let out = '', pending = false;
+      for (let i = 0; i < 4; i++) {
+        const d = +str[i];
+        if (d === 0) {
+          if (out !== '') pending = true;      // 零出现在有效数字之后，需补"零"
+        } else {
+          if (pending) { out += '零'; pending = false; }
+          out += DIG[d] + U[i];
+        }
+      }
+      return out;
+    }
+    function intToChinese(n) {
+      if (n === 0) return '零';
+      const a = Math.floor(n / 1e8);           // 亿段
+      const b = n % 1e8;
+      const c = Math.floor(b / 1e4);           // 万段
+      const d = b % 1e4;                      // 个段
+      let head = '';
+      if (a > 0) head = intToChinese(a) + '亿';
+      let tail = '';
+      if (c > 0) {
+        tail = group4(c) + '万';
+        if (d > 0) tail += (d < 1000 ? '零' : '') + group4(d);
+      } else if (d > 0) {
+        tail = group4(d);
+        if (head !== '') tail = (d < 1000 ? '零' : '') + tail;
+      }
+      // 亿段与万段之间若有空缺，补"零"
+      if (head !== '' && c > 0 && c < 1000) head += '零';
+      return head + tail;
+    }
+    function chineseToInt(s) {
+      const map = {}; '零壹贰叁肆伍陆柒捌玖'.split('').forEach((c,i)=>map[c]=i);
+      const units = {拾:10, 佰:100, 仟:1000};
+      const bigs = {万:1e4, 亿:1e8, 万亿:1e12};
+      let total = 0, cur = 0, num = 0;
+      const t = s.replace(/[人民币￥]/g,'').replace(/整$/,'');
+      for (const c of t) {
+        if (c in map) num = map[c];
+        else if (c in units) { cur += (num || 1) * units[c]; num = 0; }
+        else if (c in bigs) { total += (cur + num) * bigs[c]; cur = 0; num = 0; }
+        else if (c === '圆' || c === '元') { cur += num; num = 0; }
+        else if (c === '角') { cur += num/10; num = 0; }
+        else if (c === '分') { cur += num/100; num = 0; }
+      }
+      return total + cur + num;
+    }
+    function numCalc() {
+      const out = document.getElementById('out3');
+      const raw = document.getElementById('num').value.trim();
+      if (!raw) { out.innerHTML = '请输入内容'; return; }
+      if (numMode === 0) {
+        const n = parseFloat(raw);
+        if (!isFinite(n)) { out.innerHTML = '请输入有效数字'; return; }
+        const neg = n < 0, a = Math.abs(n);
+        const intPart = Math.floor(a);
+        const decStr = (a - intPart).toFixed(2).slice(2);
+        const jiao = +decStr[0], fen = +decStr[1];
+        let s = neg ? '负' : '';
+        s += intToChinese(intPart) + '元';
+        if (jiao === 0 && fen === 0) s += '整';
+        else {
+          if (jiao > 0) s += DIG[jiao] + '角';
+          if (fen > 0) s += DIG[fen] + '分';
+        }
+        out.innerHTML = '<b>' + s + '</b><small>' + raw + ' → ' + s + '</small>';
+      } else {
+        const n = chineseToInt(raw);
+        if (!isFinite(n) || n === 0 && !/[零壹贰叁肆伍陆柒捌玖]/.test(raw)) { out.innerHTML = '请输入有效的中文数字'; return; }
+        out.innerHTML = '<b>' + n + '</b><small>' + raw + ' → ' + n + '</small>';
+      }
+    }
+
+    // ---------- 4. 警句 ----------
+    let qi = 0;
+    function renderQuote() {
+      const q = QUOTES[qi];
+      document.getElementById('quotes').innerHTML =
+        '<div class="quote"><p>' + q[0] + '</p><span>—— ' + q[1] + '　' + q[2] + '</span></div>';
+    }
+    function nextQuote() { qi = (qi+1) % QUOTES.length; renderQuote(); }
+    renderQuote();
+  </script>
+</body>
+</html>
